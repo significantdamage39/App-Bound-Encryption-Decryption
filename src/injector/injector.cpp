@@ -4,6 +4,7 @@
 #include "injector.hpp"
 #include "../crypto/crypto.hpp"
 #include "../sys/internal_api.hpp"
+#include "../core/obfuscate.hpp"
 #include "../payload/payload_data.hpp"
 #include <sstream>
 
