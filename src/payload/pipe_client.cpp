@@ -7,6 +7,10 @@ namespace Payload {
 
     PipeClient::PipeClient(const std::wstring& pipeName) {
         m_hPipe = CreateFileW(pipeName.c_str(), GENERIC_WRITE | GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+        if (m_hPipe != INVALID_HANDLE_VALUE) {
+            DWORD mode = PIPE_READMODE_MESSAGE;
+            SetNamedPipeHandleState(m_hPipe, &mode, nullptr, nullptr);
+        }
     }
 
     PipeClient::~PipeClient() {
